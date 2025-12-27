@@ -1,0 +1,97 @@
+/* Page background */
+.login-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Card container */
+.login-box {
+  width: 380px;
+  padding: 36px 32px;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  background-color: #ffffff;
+}
+
+/* Heading */
+.login-heading {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #000000;
+}
+
+.login-subtitle {
+  font-size: 18px;
+  color: #6b7280;
+  margin-bottom: 28px;
+}
+
+/* Form */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  font-size: 15px;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* Forgot password */
+.forgot-password {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 24px;
+  cursor: pointer;
+}
+
+/* Login button */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #1a73e8;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  background-color: #1558c0;
+}
+
+/* Footer */
+.signup-text {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.signup-text span {
+  color: #000000;
+  font-weight: 600;
+  cursor: pointer;
+}
