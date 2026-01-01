@@ -1,97 +1,114 @@
-/* Page background */
+/* Page Background */
 .login-page {
-  height: 100vh;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #f7f1e3,
+    #efe4cf,
+    #e6d8b8
+  );
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #ffffff;
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Georgia", "Times New Roman", serif;
 }
 
-/* Card container */
+/* Login Box */
 .login-box {
-  width: 380px;
-  padding: 36px 32px;
-  border: 1px solid #e5e7eb;
-  border-radius: 20px;
-  background-color: #ffffff;
+  width: 420px;
+  padding: 48px 42px;
+  background: #fdf8ef;
+  border: 1px solid #d6c7a1;
+  box-shadow: 0 10px 30px rgba(90, 70, 50, 0.2);
+  border-radius: 6px;
 }
 
-/* Heading */
+/* Headings */
 .login-heading {
-  font-size: 36px;
-  font-weight: 700;
-  margin-bottom: 4px;
-  color: #000000;
+  font-size: 34px;
+  margin-bottom: 8px;
+  color: #3b2f2f;
 }
 
-.login-subtitle {
-  font-size: 18px;
-  color: #6b7280;
-  margin-bottom: 28px;
+.login-subtext {
+  font-size: 16px;
+  color: #5a4636;
+  margin-bottom: 32px;
+  font-style: italic;
 }
 
 /* Form */
 .form-group {
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .form-group label {
   display: block;
-  font-size: 14px;
-  font-weight: 500;
-  color: #6b7280;
   margin-bottom: 6px;
+  font-size: 14px;
+  color: #4a3a2a;
 }
 
 .form-group input {
   width: 100%;
-  padding: 14px;
-  border-radius: 8px;
-  border: 1px solid #e5e7eb;
+  padding: 12px 14px;
+  border: 1px solid #cdbb9b;
+  background: #fffdf8;
   font-size: 15px;
+  font-family: inherit;
 }
 
 .form-group input:focus {
   outline: none;
-  border-color: #2563eb;
+  border-color: #7a4a2e;
 }
 
-/* Forgot password */
+/* Forgot Password */
 .forgot-password {
-  font-size: 14px;
-  color: #6b7280;
-  margin-bottom: 24px;
+  text-align: right;
+  font-size: 13px;
+  color: #7a4a2e;
   cursor: pointer;
+  margin-bottom: 24px;
 }
 
-/* Login button */
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+/* Button */
 .login-btn {
   width: 100%;
   padding: 14px;
-  background-color: #1a73e8;
-  color: #ffffff;
+  background: #7a4a2e;
+  color: #fdf8ef;
+  border: none;
   font-size: 16px;
   font-weight: 600;
-  border: none;
-  border-radius: 10px;
   cursor: pointer;
+  box-shadow: 0 4px 0 #5f3822;
+  transition: transform 0.15s, box-shadow 0.15s;
 }
 
 .login-btn:hover {
-  background-color: #1558c0;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 #5f3822;
 }
 
-/* Footer */
+/* Signup Text */
 .signup-text {
-  margin-top: 22px;
+  margin-top: 26px;
   text-align: center;
   font-size: 14px;
-  color: #6b7280;
+  color: #4a3a2a;
 }
 
 .signup-text span {
-  color: #000000;
+  color: #7a4a2e;
   font-weight: 600;
   cursor: pointer;
+}
+
+.signup-text span:hover {
+  text-decoration: underline;
 }

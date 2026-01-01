@@ -6,20 +6,28 @@ import ChangePassword from './pages/ChangePassword'
 import ProtectedRoute from './components/ProtectedRoute'
 import CreateEntry from './pages/CreateEntry'
 import Entry from './pages/ViewEntry'
+import Home from './pages/Home'
+import AppHome from './pages/AppHome'
+import Profile from './pages/Profile'
 
 function App() {
   return (
     <BrowserRouter>
     <Routes>
 
-      <Route path="/" element={<Login />} />
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
 
       <Route element={<ProtectedRoute />}>
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/create" element={<CreateEntry />} />
-        <Route path="/change-password" element={<ChangePassword />} />
-        <Route path="/entry/:id" element={<Entry />} />
+        <Route path="/app" element={<AppHome />}>
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="entry/create" element={<CreateEntry />} />
+          <Route path="change-password" element={<ChangePassword />} />
+          <Route path="entry/:id" element={<Entry />} />
+          <Route path='entry/update/:entryId' element={<CreateEntry />} />
+          <Route path='profile' element={<Profile />} />
+        </Route>
       </Route>
 
     </Routes>

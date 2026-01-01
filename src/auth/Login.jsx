@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useState } from "react";
 import api from "../api/axios";
 import "../styles/Login.css";
@@ -9,21 +9,28 @@ function Login() {
   const navigate = useNavigate();
 
   const loginHandler = async () => {
-    const res = await api.post("/auth/login", { email, password });
-    localStorage.setItem("token", res.data.token);
-    navigate("/dashboard");
+    try {
+      const res = await api.post("/auth/login", { email, password });
+      localStorage.setItem("token", res.data.token);
+      navigate("/app/dashboard");
+    } catch (err) {
+      alert("Login failed. Please check your credentials.");
+    }
   };
 
   return (
     <div className="login-page">
       <div className="login-box">
-        <h1 className="login-heading">Log in</h1>
+        <h1 className="login-heading">Welcome Back</h1>
+        <p className="login-subtext">
+          Open your diary and continue where you left off.
+        </p>
 
         <div className="form-group">
           <label>Email</label>
           <input
             type="email"
-            placeholder="Enter your email"
+            placeholder="you@example.com"
             onChange={(e) => setEmail(e.target.value)}
           />
         </div>
@@ -32,7 +39,7 @@ function Login() {
           <label>Password</label>
           <input
             type="password"
-            placeholder="Enter your password"
+            placeholder="••••••••"
             onChange={(e) => setPassword(e.target.value)}
           />
         </div>
@@ -40,11 +47,14 @@ function Login() {
         <div className="forgot-password">Forgot password?</div>
 
         <button className="login-btn" onClick={loginHandler}>
-          Log in →
+          Open Diary →
         </button>
 
         <p className="signup-text">
-          Don’t have an account? <a href="/signup"><span>Sign up now!</span></a>
+          Don’t have an account?{" "}
+          <Link to="/signup">
+            <span>Start writing today</span>
+          </Link>
         </p>
       </div>
     </div>

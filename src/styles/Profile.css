@@ -1,0 +1,87 @@
+.profile-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Georgia", "Times New Roman", serif;
+  background: linear-gradient(
+    135deg,
+    #f7f1e3,
+    #efe4cf,
+    #e6d8b8
+  );
+}
+
+/* Card */
+.profile-card {
+  width: 520px;
+  background: #fdf8ef;
+  border: 1px solid #d6c7a1;
+  padding: 48px 44px;
+  box-shadow: 0 12px 32px rgba(80, 60, 40, 0.25);
+  text-align: center;
+}
+
+/* Title */
+.profile-title {
+  font-size: 34px;
+  color: #3b2f2f;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #d6c7a1;
+  padding-bottom: 12px;
+}
+
+/* Avatar (Book Seal Style) */
+.profile-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: #7a4a2e;
+  color: #fdf8ef;
+  font-size: 36px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 24px auto 32px;
+  box-shadow: inset 0 0 0 4px #c7a26b;
+}
+
+/* Info */
+.profile-info {
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px dashed #d6c7a1;
+}
+
+.label {
+  font-weight: 600;
+  color: #5a4636;
+}
+
+.value {
+  color: #3b2f2f;
+}
+
+/* Quote */
+.profile-note {
+  font-style: italic;
+  color: #6b5a45;
+  margin-top: 28px;
+}
+
+/* States */
+.profile-loading,
+.profile-error {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 18px;
+  color: #6b5a45;
+  text-align: center;
+  padding: 48px;
+}

@@ -1,0 +1,141 @@
+/* Global background like old paper */
+body {
+  margin: 0;
+  background: #f4efe6;
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+/* Wrapper */
+.home-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(
+    135deg,
+    #f7f1e3,
+    #efe4cf,
+    #e6d8b8
+  );
+  color: #3b2f2f;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 56px;
+  border-bottom: 1px solid #d6c7a1;
+}
+
+/* Branding */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #7a4a2e; /* leather brown */
+  color: #fdf8ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  box-shadow: inset 0 0 0 2px #c7a26b;
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Navigation */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  color: #3b2f2f;
+  text-decoration: none;
+  font-size: 16px;
+  border-bottom: 1px solid transparent;
+}
+
+.nav-link:hover {
+  border-bottom: 1px solid #7a4a2e;
+}
+
+.nav-btn {
+  padding: 8px 20px;
+  border-radius: 4px;
+  background: #7a4a2e;
+  color: #fdf8ef;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.nav-btn:hover {
+  background: #5f3822;
+}
+
+/* Main Section */
+.home-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 72px;
+  max-width: 760px;
+}
+
+/* Typography like handwritten book */
+.headline {
+  font-size: 54px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.sub-headline {
+  font-size: 30px;
+  font-weight: 400;
+  margin-bottom: 24px;
+  color: #5a4636;
+  font-style: italic;
+}
+
+.description {
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 42px;
+  color: #4a3a2a;
+}
+
+/* CTA */
+.cta-btn {
+  width: fit-content;
+  padding: 14px 40px;
+  border-radius: 6px;
+  background: #7a4a2e;
+  color: #fdf8ef;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 0 #5f3822;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #5f3822;
+}
