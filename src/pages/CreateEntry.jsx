@@ -10,20 +10,24 @@ const UPLOAD_PRESET = "diary_upload";
 const Create = () => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
-  const [images, setImages] = useState([]);
+
+  // NEW
+  const [images, setImages] = useState([]); // File objects
+  const [imagePreviews, setImagePreviews] = useState([]); // Preview URLs
+
   const [existingImages, setExistingImages] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
-  const { id } = useParams();
-  const isEditMode = Boolean(id);
+  const { entryId } = useParams();
+  const isEditMode = Boolean(entryId);
 
   /* Load entry in edit mode */
   useEffect(() => {
     if (!isEditMode) return;
 
-    api.get(`/api/entry/${id}`)
+    api.get(`/api/entry/${entryId}`)
       .then(res => {
         setTitle(res.data.title || "");
         setContent(res.data.content || "");
@@ -36,27 +40,50 @@ const Create = () => {
         setExistingImages(urls);
       })
       .catch(() => setError("Failed to load entry"));
-  }, [id, isEditMode]);
+  }, [entryId, isEditMode]);
 
-  /* Upload images safely */
+  /* Handle image selection */
+  const handleImageSelect = (e) => {
+    const files = Array.from(e.target.files);
+
+    const previews = files.map(file =>
+      URL.createObjectURL(file)
+    );
+
+    setImages(prev => [...prev, ...files]);
+    setImagePreviews(prev => [...prev, ...previews]);
+  };
+
+  /* Remove new image before upload */
+  const removeNewImage = (index) => {
+    URL.revokeObjectURL(imagePreviews[index]);
+
+    setImages(prev => prev.filter((_, i) => i !== index));
+    setImagePreviews(prev => prev.filter((_, i) => i !== index));
+  };
+
+  /* Remove existing image (edit mode) */
+  const removeExistingImage = (index) => {
+    setExistingImages(prev =>
+      prev.filter((_, i) => i !== index)
+    );
+  };
+
+  /* Upload images */
   const uploadToCloudinary = async () => {
     const uploadedUrls = [];
 
     for (const file of images) {
-      try {
-        const formData = new FormData();
-        formData.append("file", file);
-        formData.append("upload_preset", UPLOAD_PRESET);
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", UPLOAD_PRESET);
 
-        const res = await axios.post(
-          `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-          formData
-        );
+      const res = await axios.post(
+        `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+        formData
+      );
 
-        uploadedUrls.push(res.data.secure_url);
-      } catch {
-        throw new Error("Image upload failed");
-      }
+      uploadedUrls.push(res.data.secure_url);
     }
 
     return uploadedUrls;
@@ -64,18 +91,16 @@ const Create = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (isSubmitting) return;
 
-    /* Validation */
     if (!title.trim() || !content.trim()) {
       setError("Title and content are required");
       return;
     }
 
     try {
-      setError("");
       setIsSubmitting(true);
+      setError("");
 
       const newImageUrls = await uploadToCloudinary();
 
@@ -86,14 +111,14 @@ const Create = () => {
       };
 
       if (isEditMode) {
-        await api.put(`/api/entry/update/${id}`, payload);
+        await api.put(`/api/entry/update/${entryId}`, payload);
       } else {
         await api.post("/api/entry/create", payload);
       }
 
       navigate("/app/dashboard");
     } catch (err) {
-      setError(err.message || "Failed to save entry");
+      setError("Failed to save entry");
     } finally {
       setIsSubmitting(false);
     }
@@ -110,7 +135,7 @@ const Create = () => {
           type="text"
           placeholder="Entry title"
           value={title}
-          onChange={(e) => setTitle(e.target.value)}
+          onChange={e => setTitle(e.target.value)}
           disabled={isSubmitting}
           required
         />
@@ -118,15 +143,41 @@ const Create = () => {
         <textarea
           placeholder="Write your thoughts here..."
           value={content}
-          onChange={(e) => setContent(e.target.value)}
+          onChange={e => setContent(e.target.value)}
           disabled={isSubmitting}
           required
         />
 
+        {/* Existing Images */}
         {existingImages.length > 0 && (
-          <div className="existing-images">
+          <div className="image-preview-grid">
             {existingImages.map((img, index) => (
-              <img key={index} src={img} alt="entry" />
+              <div key={index} className="image-box">
+                <img src={img} alt="entry" />
+                <button
+                  type="button"
+                  onClick={() => removeExistingImage(index)}
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* New Image Previews */}
+        {imagePreviews.length > 0 && (
+          <div className="image-preview-grid">
+            {imagePreviews.map((img, index) => (
+              <div key={index} className="image-box">
+                <img src={img} alt="preview" />
+                <button
+                  type="button"
+                  onClick={() => removeNewImage(index)}
+                >
+                  ✕
+                </button>
+              </div>
             ))}
           </div>
         )}
@@ -138,21 +189,22 @@ const Create = () => {
             multiple
             accept="image/*"
             disabled={isSubmitting}
-            onChange={(e) => setImages(Array.from(e.target.files))}
+            onChange={handleImageSelect}
           />
         </label>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className={isSubmitting ? "loading" : ""}
+          className={`submit-btn ${isSubmitting ? "loading" : ""}`}
         >
-          {isSubmitting
-            ? "Saving..."
-            : isEditMode
-            ? "Update Entry"
-            : "Save Entry"}
+          <span className="btn-text">
+            {isEditMode ? "Update Entry" : "Save Entry"}
+          </span>
+
+          {isSubmitting && <span className="spinner" />}
         </button>
+
       </form>
     </div>
   );

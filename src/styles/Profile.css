@@ -85,3 +85,40 @@
   text-align: center;
   padding: 48px;
 }
+
+.change-password-btn {
+  margin-top: 20px;
+  padding: 10px;
+  background: linear-gradient(135deg, #ff6a00, #ee0979);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.password-section {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.password-section input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.save-password-btn {
+  background: #111;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.password-msg {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #ff4444;
+}

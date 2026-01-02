@@ -16,10 +16,7 @@ function ViewEntry() {
         setEntry(res.data);
         setLoading(false);
       })
-      .catch(err => {
-        console.error(err);
-        setLoading(false);
-      });
+      .catch(() => setLoading(false));
   }, [id]);
 
   if (loading) {
@@ -31,32 +28,44 @@ function ViewEntry() {
   }
 
   return (
-    <div className="view-entry">
+    <div className="diary-wrapper">
       <button className="back-btn" onClick={() => navigate(-1)}>
         ← Back
       </button>
 
-      <h1 className="entry-title">{entry.title}</h1>
+      <div className="diary-book">
+        {/* LEFT PAGE */}
+        <div className="diary-page left-page">
+          <h1 className="entry-title">{entry.title}</h1>
+          <p className="entry-date">
+            {new Date(entry.createdAt).toLocaleString()}
+          </p>
 
-      <p className="entry-date">
-        {new Date(entry.createdAt).toLocaleString()}
-      </p>
-
-      <div className="entry-content">
-        {entry.content}
-      </div>
-
-      {entry.mediaList && entry.mediaList.length > 0 && (
-        <div className="entry-media">
-          {entry.mediaList.map(media => (
-            <img
-              key={media.id}
-              src={media.fileUrl}
-              alt="Entry media"
-            />
-          ))}
+          <div className="entry-content">
+            {entry.content}
+          </div>
         </div>
-      )}
+
+        {/* RIGHT PAGE */}
+        <div className="diary-page right-page">
+          {entry.mediaList && entry.mediaList.length > 0 ? (
+            <div className="image-stack">
+              {entry.mediaList.map((media, index) => (
+                <img
+                  key={media.id}
+                  src={media.fileUrl}
+                  alt="Diary memory"
+                  className={`photo tilt-${index % 3}`}
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="no-images">
+              No memories captured here…
+            </p>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

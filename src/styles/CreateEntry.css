@@ -1,4 +1,6 @@
-/* Page Container */
+/* ============================
+   Page Container
+============================ */
 .create-entry-container {
   min-height: 100vh;
   background: linear-gradient(
@@ -14,7 +16,9 @@
   padding: 40px 0;
 }
 
-/* Form */
+/* ============================
+   Form
+============================ */
 .create-entry-form {
   width: 720px;
   background: #fdf8ef;
@@ -23,7 +27,9 @@
   box-shadow: 0 12px 32px rgba(80, 60, 40, 0.25);
 }
 
-/* Heading */
+/* ============================
+   Heading
+============================ */
 .create-entry-form h2 {
   font-size: 34px;
   margin-bottom: 28px;
@@ -33,7 +39,9 @@
   padding-bottom: 16px;
 }
 
-/* Input */
+/* ============================
+   Input
+============================ */
 .create-entry-form input[type="text"] {
   width: 100%;
   padding: 14px 16px;
@@ -49,7 +57,9 @@
   border-color: #7a4a2e;
 }
 
-/* Textarea (Diary Page Feel) */
+/* ============================
+   Textarea (Diary Page Feel)
+============================ */
 .create-entry-form textarea {
   width: 100%;
   min-height: 260px;
@@ -72,24 +82,52 @@
   border-color: #7a4a2e;
 }
 
-/* Existing Images */
-.existing-images {
+/* ============================
+   Existing / Preview Images
+============================ */
+.image-preview-grid {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
   margin-bottom: 24px;
 }
 
-.existing-images img {
-  width: 110px;
+.image-box {
+  position: relative;
+}
+
+.image-box img {
+  width: 90px;
   height: 90px;
   object-fit: cover;
+  border-radius: 8px;
   border: 1px solid #cdbb9b;
   background: #fffdf8;
   padding: 4px;
 }
 
-/* File Upload */
+.image-box button {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #ff4d4d;
+  border: none;
+  color: white;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.image-box button:hover {
+  background: #e33a3a;
+}
+
+/* ============================
+   File Upload
+============================ */
 .file-upload {
   display: inline-block;
   background: #efe4cf;
@@ -109,8 +147,10 @@
   background: #e2d4b8;
 }
 
-/* Submit Button */
-.create-entry-form button {
+/* ============================
+   Submit Button (FIXED)
+============================ */
+.submit-btn {
   width: 100%;
   padding: 16px;
   background: #7a4a2e;
@@ -121,15 +161,44 @@
   cursor: pointer;
   box-shadow: 0 4px 0 #5f3822;
   transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
 }
 
-.create-entry-form button:hover {
+.submit-btn:hover:not(:disabled) {
   transform: translateY(-1px);
   box-shadow: 0 6px 0 #5f3822;
 }
 
+.submit-btn:disabled {
+  background: #b89b6a;
+  cursor: not-allowed;
+  box-shadow: none;
+}
 
-/* Error Message */
+/* Spinner */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fdf8ef;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Spinner animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================
+   Error Message
+============================ */
 .form-error {
   background: #fbeaea;
   color: #8b2c2c;
@@ -139,29 +208,11 @@
   font-size: 15px;
 }
 
-/* Disabled Inputs */
+/* ============================
+   Disabled Inputs
+============================ */
 .create-entry-form input:disabled,
 .create-entry-form textarea:disabled {
   opacity: 0.7;
   cursor: not-allowed;
-}
-
-/* Disabled Button */
-.create-entry-form button:disabled {
-  background: #b89b6a;
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
-/* Loading Spinner */
-.create-entry-form button.loading::after {
-  content: "";
-  width: 18px;
-  height: 18px;
-  border: 2px solid #fdf8ef;
-  border-top-color: transparent;
-  border-radius: 50%;
-  display: inline-block;
-  margin-left: 10px;
-  animation: spin 0.8s linear infinite;
 }
