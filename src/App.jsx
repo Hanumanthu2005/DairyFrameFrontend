@@ -9,6 +9,7 @@ import Entry from './pages/ViewEntry'
 import Home from './pages/Home'
 import AppHome from './pages/AppHome'
 import Profile from './pages/Profile'
+import CollectionEntries from './pages/CollectionEntries'
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
           <Route path="entry/:id" element={<Entry />} />
           <Route path='entry/update/:entryId' element={<CreateEntry />} />
           <Route path='profile' element={<Profile />} />
+          <Route path="/app/collections/:collectionId" element={<CollectionEntries />} />
         </Route>
       </Route>
 

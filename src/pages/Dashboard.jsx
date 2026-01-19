@@ -6,14 +6,21 @@ import "../styles/Dashboard.css";
 function Dashboard() {
   const [entries, setEntries] = useState([]);
   const [allEntries, setAllEntries] = useState([]);
+  const [collections, setCollections] = useState([]);
+  const [showCollections, setShowCollections] = useState(false);
+
   const [activeMenu, setActiveMenu] = useState(null);
   const [selectedDate, setSelectedDate] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+
   const navigate = useNavigate();
 
   useEffect(() => {
     fetchEntries();
+    fetchCollections();
   }, []);
 
+  /* Fetch all entries */
   const fetchEntries = async () => {
     try {
       const res = await api.get("/api/entry/my");
@@ -24,38 +31,71 @@ function Dashboard() {
     }
   };
 
-  const handleDateFilter = (date) => {
-    setSelectedDate(date);
+  /* Fetch collections for dropdown */
+  const fetchCollections = async () => {
+    try {
+      const res = await api.get("/api/collections");
+      setCollections(res.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
-    if (!date) {
-      setEntries(allEntries);
-      return;
+  /* Filters */
+  const applyFilters = (date, query) => {
+    let filtered = allEntries;
+
+    if (date) {
+      filtered = filtered.filter(e =>
+        new Date(e.createdAt).toISOString().split("T")[0] === date
+      );
     }
 
-    const filtered = allEntries.filter(entry => {
-      const entryDate = new Date(entry.createdAt)
-        .toISOString()
-        .split("T")[0];
-      return entryDate === date;
-    });
+    if (query) {
+      filtered = filtered.filter(e =>
+        e.title.toLowerCase().includes(query.toLowerCase())
+      );
+    }
 
     setEntries(filtered);
   };
 
+  const handleDateFilter = (date) => {
+    setSelectedDate(date);
+    applyFilters(date, searchQuery);
+  };
+
+  const handleSearch = (query) => {
+    setSearchQuery(query);
+    applyFilters(selectedDate, query);
+  };
+
+  /* Delete entry */
   const deleteEntry = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this entry?")) return;
+    if (!window.confirm("Delete this entry?")) return;
+
     await api.delete(`/api/entry/${id}`);
-    const updated = entries.filter(e => e.id !== id);
-    setEntries(updated);
+
+    const updated = allEntries.filter(e => e.id !== id);
     setAllEntries(updated);
+    applyFilters(selectedDate, searchQuery);
   };
 
   return (
     <div className="dashboard">
+      {/* HEADER */}
       <div className="dashboard-header">
         <h2 className="dashboard-title">My Diary</h2>
 
         <div className="dashboard-actions">
+          <input
+            type="text"
+            className="search-input"
+            placeholder="Search entries..."
+            value={searchQuery}
+            onChange={(e) => handleSearch(e.target.value)}
+          />
+
           <input
             type="date"
             className="date-filter"
@@ -72,6 +112,31 @@ function Dashboard() {
         </div>
       </div>
 
+      {/* COLLECTION DROPDOWN */}
+      <div className="collections-dropdown">
+        <button
+          className="collections-toggle"
+          onClick={() => setShowCollections(prev => !prev)}
+        >
+          Collections {showCollections ? "▴" : "▾"}
+        </button>
+
+        {showCollections && (
+          <div className="collections-list">
+            {collections.map(c => (
+              <button
+                key={c.id}
+                className="collection-item"
+                onClick={() => navigate(`/app/collections/${c.id}`)}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* ENTRY LIST */}
       <div className="entry-list">
         {[...entries].reverse().map(entry => (
           <div key={entry.id} className="entry-card">
@@ -114,9 +179,7 @@ function Dashboard() {
         ))}
 
         {entries.length === 0 && (
-          <p className="empty-text">
-            No entries found for the selected date.
-          </p>
+          <p className="empty-text">No entries found.</p>
         )}
       </div>
     </div>

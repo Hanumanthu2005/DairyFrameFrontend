@@ -11,17 +11,27 @@ const Create = () => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
 
-  // NEW
-  const [images, setImages] = useState([]); // File objects
-  const [imagePreviews, setImagePreviews] = useState([]); // Preview URLs
+  const [collections, setCollections] = useState([]);
+  const [selectedCollectionId, setSelectedCollectionId] = useState("");
+  const [newCollectionName, setNewCollectionName] = useState("");
 
+  const [images, setImages] = useState([]);
+  const [imagePreviews, setImagePreviews] = useState([]);
   const [existingImages, setExistingImages] = useState([]);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
   const { entryId } = useParams();
   const isEditMode = Boolean(entryId);
+
+  /* Load collections */
+  useEffect(() => {
+    api.get("/api/collections")
+      .then(res => setCollections(res.data))
+      .catch(() => setError("Failed to load collections"));
+  }, []);
 
   /* Load entry in edit mode */
   useEffect(() => {
@@ -31,6 +41,8 @@ const Create = () => {
       .then(res => {
         setTitle(res.data.title || "");
         setContent(res.data.content || "");
+
+        setSelectedCollectionId(res.data.collection?.id || "");
 
         const urls =
           res.data.mediaUrls ||
@@ -42,34 +54,26 @@ const Create = () => {
       .catch(() => setError("Failed to load entry"));
   }, [entryId, isEditMode]);
 
-  /* Handle image selection */
+  /* Image handling */
   const handleImageSelect = (e) => {
     const files = Array.from(e.target.files);
-
-    const previews = files.map(file =>
-      URL.createObjectURL(file)
-    );
+    const previews = files.map(file => URL.createObjectURL(file));
 
     setImages(prev => [...prev, ...files]);
     setImagePreviews(prev => [...prev, ...previews]);
   };
 
-  /* Remove new image before upload */
   const removeNewImage = (index) => {
     URL.revokeObjectURL(imagePreviews[index]);
-
     setImages(prev => prev.filter((_, i) => i !== index));
     setImagePreviews(prev => prev.filter((_, i) => i !== index));
   };
 
-  /* Remove existing image (edit mode) */
   const removeExistingImage = (index) => {
-    setExistingImages(prev =>
-      prev.filter((_, i) => i !== index)
-    );
+    setExistingImages(prev => prev.filter((_, i) => i !== index));
   };
 
-  /* Upload images */
+  /* Upload images to Cloudinary */
   const uploadToCloudinary = async () => {
     const uploadedUrls = [];
 
@@ -89,6 +93,7 @@ const Create = () => {
     return uploadedUrls;
   };
 
+  /* Submit entry */
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (isSubmitting) return;
@@ -107,8 +112,19 @@ const Create = () => {
       const payload = {
         title: title.trim(),
         content: content.trim(),
-        mediaUrls: [...existingImages, ...newImageUrls]
+        mediaUrls: [...existingImages, ...newImageUrls],
       };
+
+      if (selectedCollectionId === "NEW") {
+        if (!newCollectionName.trim()) {
+          setError("Collection name is required");
+          setIsSubmitting(false);
+          return;
+        }
+        payload.newCollectionName = newCollectionName.trim();
+      } else if (selectedCollectionId) {
+        payload.collectionId = Number(selectedCollectionId);
+      }
 
       if (isEditMode) {
         await api.put(`/api/entry/update/${entryId}`, payload);
@@ -117,7 +133,7 @@ const Create = () => {
       }
 
       navigate("/app/dashboard");
-    } catch (err) {
+    } catch {
       setError("Failed to save entry");
     } finally {
       setIsSubmitting(false);
@@ -140,6 +156,41 @@ const Create = () => {
           required
         />
 
+        {/* Collection Selector */}
+        <div className="collection-section">
+          <label>Collection</label>
+
+          <select
+            value={selectedCollectionId}
+            onChange={(e) => {
+              setSelectedCollectionId(e.target.value);
+              setNewCollectionName("");
+            }}
+            disabled={isSubmitting}
+          >
+            <option value="">Personal (Default)</option>
+
+            {collections.map(c => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+
+            <option value="NEW">+ Create New Collection</option>
+          </select>
+
+          {selectedCollectionId === "NEW" && (
+            <input
+              type="text"
+              placeholder="New collection name"
+              value={newCollectionName}
+              onChange={e => setNewCollectionName(e.target.value)}
+              disabled={isSubmitting}
+              required
+            />
+          )}
+        </div>
+
         <textarea
           placeholder="Write your thoughts here..."
           value={content}
@@ -154,10 +205,7 @@ const Create = () => {
             {existingImages.map((img, index) => (
               <div key={index} className="image-box">
                 <img src={img} alt="entry" />
-                <button
-                  type="button"
-                  onClick={() => removeExistingImage(index)}
-                >
+                <button type="button" onClick={() => removeExistingImage(index)}>
                   ✕
                 </button>
               </div>
@@ -165,16 +213,13 @@ const Create = () => {
           </div>
         )}
 
-        {/* New Image Previews */}
+        {/* New Images */}
         {imagePreviews.length > 0 && (
           <div className="image-preview-grid">
             {imagePreviews.map((img, index) => (
               <div key={index} className="image-box">
                 <img src={img} alt="preview" />
-                <button
-                  type="button"
-                  onClick={() => removeNewImage(index)}
-                >
+                <button type="button" onClick={() => removeNewImage(index)}>
                   ✕
                 </button>
               </div>
@@ -201,10 +246,8 @@ const Create = () => {
           <span className="btn-text">
             {isEditMode ? "Update Entry" : "Save Entry"}
           </span>
-
           {isSubmitting && <span className="spinner" />}
         </button>
-
       </form>
     </div>
   );

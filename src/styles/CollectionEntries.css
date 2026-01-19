@@ -1,0 +1,136 @@
+/* ============================
+   Page Container
+============================ */
+.collection-page {
+  min-height: 100vh;
+  padding: 36px 48px;
+  background: linear-gradient(
+    135deg,
+    #f7f1e3,
+    #efe4cf,
+    #e6d8b8
+  );
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+/* ============================
+   Header
+============================ */
+.collection-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #d6c7a1;
+  padding-bottom: 18px;
+  margin-bottom: 32px;
+}
+
+.collection-title {
+  font-size: 32px;
+  color: #3b2f2f;
+}
+
+/* Back Button */
+.back-btn {
+  background: #fdf8ef;
+  border: 1px solid #d6c7a1;
+  padding: 10px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #3b2f2f;
+  font-family: inherit;
+  box-shadow: 0 4px 10px rgba(80, 60, 40, 0.12);
+}
+
+.back-btn:hover {
+  background: #efe4cf;
+}
+
+/* ============================
+   Entry List
+============================ */
+.collection-entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ============================
+   Entry Card (same as dashboard)
+============================ */
+.entry-card {
+  background: #fdf8ef;
+  border: 1px solid #d6c7a1;
+  padding: 20px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(80, 60, 40, 0.15);
+}
+
+.entry-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.entry-title {
+  font-size: 20px;
+  margin-bottom: 4px;
+  color: #3b2f2f;
+}
+
+.entry-date {
+  font-size: 14px;
+  color: #6b5a45;
+}
+
+/* Menu */
+.menu-container {
+  position: relative;
+}
+
+.menu-btn {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #3b2f2f;
+}
+
+.menu-dropdown {
+  position: absolute;
+  right: 0;
+  top: 28px;
+  background: #fdf8ef;
+  border: 1px solid #d6c7a1;
+  box-shadow: 0 6px 16px rgba(80, 60, 40, 0.2);
+  z-index: 10;
+}
+
+.menu-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 10px 18px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.menu-dropdown button:hover {
+  background: #efe4cf;
+}
+
+.menu-dropdown .danger {
+  color: #9b2c2c;
+}
+
+/* ============================
+   Empty State
+============================ */
+.empty-text {
+  font-style: italic;
+  color: #6b5a45;
+  margin-top: 40px;
+}
