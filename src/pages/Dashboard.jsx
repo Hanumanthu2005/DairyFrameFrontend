@@ -13,31 +13,32 @@ function Dashboard() {
   const [selectedDate, setSelectedDate] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
 
+  // 🔹 NEW
+  const [loading, setLoading] = useState(true);
+
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetchEntries();
-    fetchCollections();
+    loadData();
   }, []);
 
-  /* Fetch all entries */
-  const fetchEntries = async () => {
+  // 🔹 Load both resources together
+  const loadData = async () => {
     try {
-      const res = await api.get("/api/entry/my");
-      setEntries(res.data);
-      setAllEntries(res.data);
-    } catch (err) {
-      console.error(err);
-    }
-  };
+      setLoading(true);
 
-  /* Fetch collections for dropdown */
-  const fetchCollections = async () => {
-    try {
-      const res = await api.get("/api/collections");
-      setCollections(res.data);
+      const [entriesRes, collectionsRes] = await Promise.all([
+        api.get("/api/entry/my"),
+        api.get("/api/collections"),
+      ]);
+
+      setEntries(entriesRes.data);
+      setAllEntries(entriesRes.data);
+      setCollections(collectionsRes.data);
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -70,7 +71,6 @@ function Dashboard() {
     applyFilters(selectedDate, query);
   };
 
-  /* Delete entry */
   const deleteEntry = async (id) => {
     if (!window.confirm("Delete this entry?")) return;
 
@@ -94,6 +94,7 @@ function Dashboard() {
             placeholder="Search entries..."
             value={searchQuery}
             onChange={(e) => handleSearch(e.target.value)}
+            disabled={loading}
           />
 
           <input
@@ -101,11 +102,13 @@ function Dashboard() {
             className="date-filter"
             value={selectedDate}
             onChange={(e) => handleDateFilter(e.target.value)}
+            disabled={loading}
           />
 
           <button
             className="create-entry-btn"
             onClick={() => navigate("/app/entry/create")}
+            disabled={loading}
           >
             + New Entry
           </button>
@@ -117,11 +120,12 @@ function Dashboard() {
         <button
           className="collections-toggle"
           onClick={() => setShowCollections(prev => !prev)}
+          disabled={loading}
         >
           Collections {showCollections ? "▴" : "▾"}
         </button>
 
-        {showCollections && (
+        {showCollections && !loading && (
           <div className="collections-list">
             {collections.map(c => (
               <button
@@ -138,47 +142,59 @@ function Dashboard() {
 
       {/* ENTRY LIST */}
       <div className="entry-list">
-        {[...entries].reverse().map(entry => (
-          <div key={entry.id} className="entry-card">
-            <Link to={`/app/entry/${entry.id}`} className="entry-link">
-              <h3 className="entry-title">{entry.title}</h3>
-              <span className="entry-date">
-                {new Date(entry.createdAt).toLocaleDateString()}
-              </span>
-            </Link>
 
-            <div className="menu-container">
-              <button
-                className="menu-btn"
-                onClick={() =>
-                  setActiveMenu(activeMenu === entry.id ? null : entry.id)
-                }
-              >
-                ⋮
-              </button>
-
-              {activeMenu === entry.id && (
-                <div className="menu-dropdown">
-                  <button
-                    onClick={() =>
-                      navigate(`/app/entry/update/${entry.id}`)
-                    }
-                  >
-                    Edit
-                  </button>
-                  <button
-                    className="danger"
-                    onClick={() => deleteEntry(entry.id)}
-                  >
-                    Delete
-                  </button>
-                </div>
-              )}
+        {/* 🔹 SKELETON LOADER */}
+        {loading &&
+          Array.from({ length: 5 }).map((_, i) => (
+            <div key={i} className="entry-card skeleton">
+              <div className="skeleton-title"></div>
+              <div className="skeleton-date"></div>
             </div>
-          </div>
-        ))}
+          ))}
 
-        {entries.length === 0 && (
+        {/* REAL DATA */}
+        {!loading &&
+          [...entries].reverse().map(entry => (
+            <div key={entry.id} className="entry-card">
+              <Link to={`/app/entry/${entry.id}`} className="entry-link">
+                <h3 className="entry-title">{entry.title}</h3>
+                <span className="entry-date">
+                  {new Date(entry.createdAt).toLocaleDateString()}
+                </span>
+              </Link>
+
+              <div className="menu-container">
+                <button
+                  className="menu-btn"
+                  onClick={() =>
+                    setActiveMenu(activeMenu === entry.id ? null : entry.id)
+                  }
+                >
+                  ⋮
+                </button>
+
+                {activeMenu === entry.id && (
+                  <div className="menu-dropdown">
+                    <button
+                      onClick={() =>
+                        navigate(`/app/entry/update/${entry.id}`)
+                      }
+                    >
+                      Edit
+                    </button>
+                    <button
+                      className="danger"
+                      onClick={() => deleteEntry(entry.id)}
+                    >
+                      Delete
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+
+        {!loading && entries.length === 0 && (
           <p className="empty-text">No entries found.</p>
         )}
       </div>
